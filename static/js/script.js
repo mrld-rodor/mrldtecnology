@@ -689,6 +689,8 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "KivyMD", project: "Apps Mobile/Desktop", desc: "Arquitetura de backend em Python. Minha ferramenta preferida para desenvolvimento mobile." },
             { name: "Python", project: "Varios", desc: "É uma linguagem de programação versátil e poderosa. É a linguagem que mais uso, praticamente todos os meus projetos são desenvolvidos em Python." },
             { name: "Vercel", project: "Varios", desc: "Plataforma de implantação e hospedagem para aplicações web e bancos de dados. A <a href='https://www.vercel.com' target='_blank'><span class='text-blue-500 hover:underline'>Vercel</span></a> É a ferramenta que mais uso para deploy de projetos." },
+            { name: "PyGame", project: "Jogo da Forca(Hangman)", desc: "Jogo desenvolvido em Python, utilizando a biblioteca PyGame. É um jogo simples, mas divertido, que me permitiu aprender mais sobre desenvolvimento de jogos.<br><br>Download: <a href='https://github.com/mrld-rodor/jogo_da_forca/actions/runs/46069294374/artifacts/15232416048' target='_blank'><span class='text-blue-500 hover:underline'>Linux</span></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href='https://github.com/mrld-rodor/jogo_da_forca/actions/runs/46069294374/artifacts/15232485792' target='_blank'><span class='text-blue-500 hover:underline'>Windows</span></a>" },
+
         ];
 
         // --- SETUP THREE.JS ---
