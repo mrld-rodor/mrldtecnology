@@ -324,7 +324,7 @@ def _linhas_html(calc):
 
 def enviar_emails(dados, calc, pdf_bytes, referencia):
     resend.api_key = os.environ["RESEND_API_KEY"]
-    remetente = os.environ["MAIL_FROM"]
+    remetente = os.environ["MAIL_FROM_ORC"]
     dono = os.environ["OWNER_EMAIL"]
     
     e = {k: html.escape(v or "—") for k, v in dados.items()}
