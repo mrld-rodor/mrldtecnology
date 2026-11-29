@@ -664,10 +664,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const canvasContainer = document.getElementById('globe-canvas');
     const pointsContainer = document.getElementById('globe-points');
     
-    if (!wrapper || !canvasContainer || !pointsContainer) {
-        console.error("ERRO: Elementos HTML não encontrados!");
-        return;
-    }
+        // O globo só existe na página inicial: nas outras páginas sai em silêncio
+    if (!wrapper || !canvasContainer || !pointsContainer) return;
 
     if (typeof THREE === 'undefined') {
         console.error("ERRO: Three.js não está carregado! Verifica o CDN no head.");
