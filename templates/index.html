@@ -26,7 +26,9 @@
 {% with mensagens = get_flashed_messages(with_categories=true) %}
 {% if mensagens %}
 {% set categoria, texto = mensagens[-1] %}
+
 <style>@keyframes popup-auto-fechar{0%,92%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}</style>
+
 <div data-popup-servidor role="alertdialog" aria-live="assertive"
      class="fixed inset-0 z-[10002] flex items-center justify-center bg-black/40 px-4"
      style="animation: popup-auto-fechar 3s linear forwards;">
