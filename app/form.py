@@ -37,7 +37,7 @@ from datetime import datetime
 from xml.sax.saxutils import escape as xml_escape
 
 import resend
-from flask import Blueprint, Flask, make_response, render_template, render_template_string, request, session
+from flask import Blueprint, Flask, make_response, render_template, request, session
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
@@ -407,7 +407,7 @@ def enviar_emails(dados, calc, pdf_bytes, referencia):
                             <tr>
                                 <td style="background-color: #f8fafc; padding: 24px; text-align: center; border-top: 1px solid #e2e8f0; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;">
                                     <p style="margin: 0; font-size: 12px; color: #94a3b8; font-weight: 500;">
-                                        Enviado via <span style="color: {AZUL_MARCA}; font-weight: bold;">mrldtechnology.online</span>
+                                        Enviado via <span style="color: {AZUL_MARCA}; font-weight: bold;">amiraldotech.online</span>
                                     </p>
                                     <p style="margin: 8px 0 0 0; font-size: 12px; color: #cbd5e1;">
                                         {datetime.now().strftime('%d/%m/%Y às %H:%M')} · Resposta em {PRAZO_RESPOSTA}
@@ -468,18 +468,7 @@ def enviar_emails(dados, calc, pdf_bytes, referencia):
         </p>
 
         <h2 style="color: {TEXTO_ESCURO}; font-size: 18px; margin: 24px 0 16px 0; font-weight: 700;">O que indicou</h2>
-        {servicos_cliente}
-
-        <!-- BOTÃO 3D (Call to Action) -->
-        <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 32px; text-align: center;">
-            <tr>
-                <td align="center">
-                    <a href="mailto:orcamentos@mrldtechnology.online" style="display: inline-block; background: linear-gradient(135deg, {AZUL_MARCA} 0%, {AZUL_ESCURO} 100%); color: #ffffff; text-decoration: none; padding: 16px 32px; border-radius: 50px; font-weight: bold; font-size: 15px; box-shadow: 0 10px 20px -5px rgba(43,95,158,0.4);">
-                        Falar com o Amiraldo
-                    </a>
-                </td>
-            </tr>
-        </table>
+        {servicos_cliente}        
 
         <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 16px; border-radius: 8px; margin-top: 32px;">
             <p style="margin: 0; font-size: 13px; color: #64748b; text-align: center;">
@@ -547,136 +536,6 @@ def _recolher_dados():
     }
 
 
-# ---------------------------------------------------------------------------
-# TEMPLATES (podes passá-los para ficheiros .html e estender o teu base.html)
-# ---------------------------------------------------------------------------
-TEMPLATE_FORM = """<!doctype html>
-<html lang="pt-PT"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedido de orçamento</title>
-<style>
- :root{--az:#1F3A5F;--bg:#f5f7fa;--bd:#d9dee5}
- *{box-sizing:border-box} body{font-family:system-ui,Arial,sans-serif;background:var(--bg);margin:0;color:#222}
- .wrap{max-width:860px;margin:0 auto;padding:24px 16px 120px}
- h1{color:var(--az);margin-bottom:4px} .lead{color:#555;margin-top:0}
- fieldset{background:#fff;border:1px solid var(--bd);border-radius:10px;margin:18px 0;padding:16px}
- legend{font-weight:700;color:var(--az);padding:0 8px}
- label.f{display:block;font-size:14px;margin:10px 0 4px}
- input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;font:inherit}
- .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px} @media(max-width:640px){.grid{grid-template-columns:1fr}}
- .op{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--bd);border-radius:8px;margin:8px 0;cursor:pointer}
- .op:hover{border-color:var(--az)} .op small{color:#666;display:block} .op b{flex:1}
- .pr{white-space:nowrap;color:var(--az);font-weight:600}
- .err{background:#fde8e8;border:1px solid #f5b5b5;color:#8a1f1f;padding:10px 14px;border-radius:8px;margin:12px 0}
- .hp{position:absolute;left:-9999px}
- .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--az);padding:12px 16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
- .bar .tot{font-size:15px} .bar .tot strong{font-size:18px;color:var(--az)}
- button{background:var(--az);color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:16px;cursor:pointer}
- button:disabled{opacity:.6}
- .nota{font-size:12.5px;color:#666}
-</style></head><body><div class="wrap">
-<h1>Pedido de orçamento</h1>
-<p class="lead">Escolha o que pretende e veja uma estimativa. Tudo é ajustável: responderemos em {{ prazo_resp }} com uma proposta à medida.</p>
-{% for e in erros %}<div class="err">{{ e }}</div>{% endfor %}
-
-<form method="post" action="{{ url_for('orcamento.orcamento') }}" id="frm">
-<input type="hidden" name="csrf" value="{{ csrf }}">
-<input class="hp" type="text" name="contacto_extra" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-<fieldset><legend>Os seus dados</legend>
- <div class="grid">
-  <div><label class="f">Nome *</label><input type="text" name="nome" required value="{{ v.nome }}"></div>
-  <div><label class="f">Email *</label><input type="email" name="email" required value="{{ v.email }}"></div>
-  <div><label class="f">Telefone</label><input type="tel" name="telefone" value="{{ v.telefone }}"></div>
-  <div><label class="f">Empresa / negócio</label><input type="text" name="empresa" value="{{ v.empresa }}"></div>
- </div>
- <label class="f">Website atual (se existir)</label><input type="text" name="site_atual" value="{{ v.site_atual }}">
-</fieldset>
-
-<fieldset><legend>1. Website ou landing page (escolha uma opção)</legend>
- <label class="op"><input type="radio" name="pagina" value="" data-id="" {{ 'checked' if not sel.pagina }}><b>Não preciso / ainda não sei</b></label>
- {% for id, i in grupos.pagina %}
- <label class="op"><input type="radio" name="pagina" value="{{ id }}" data-id="{{ id }}" {{ 'checked' if sel.pagina == id }}>
-  <b>{{ i.nome }}<small>{{ i.desc }}</small></b><span class="pr">{{ i.rotulo }}</span></label>
- {% endfor %}
-</fieldset>
-
-<fieldset><legend>2. Sistemas e aplicações web</legend>
- {% for id, i in grupos.sistema %}
- <label class="op"><input type="checkbox" name="sistemas" value="{{ id }}" data-id="{{ id }}" {{ 'checked' if id in sel.sistemas }}>
-  <b>{{ i.nome }}<small>{{ i.desc }}</small></b><span class="pr">{{ i.rotulo }}</span></label>
- {% endfor %}
-</fieldset>
-
-<fieldset><legend>3. Serviços adicionais, SEO e marketing</legend>
- {% for id, i in grupos.extra %}
- <label class="op"><input type="checkbox" name="extras" value="{{ id }}" data-id="{{ id }}" {{ 'checked' if id in sel.extras }}>
-  <b>{{ i.nome }}<small>{{ i.desc }}</small></b><span class="pr">{{ i.rotulo }}</span></label>
- {% endfor %}
-</fieldset>
-
-<fieldset><legend>4. Manutenção e suporte mensal (opcional)</legend>
- <label class="op"><input type="radio" name="manutencao" value="" data-id="" {{ 'checked' if not sel.manutencao }}><b>Sem manutenção</b></label>
- {% for id, i in grupos.manutencao %}
- <label class="op"><input type="radio" name="manutencao" value="{{ id }}" data-id="{{ id }}" {{ 'checked' if sel.manutencao == id }}>
-  <b>{{ i.nome }}<small>{{ i.desc }}</small></b><span class="pr">{{ i.rotulo }}</span></label>
- {% endfor %}
-</fieldset>
-
-<fieldset><legend>Sobre o projeto</legend>
- <div class="grid">
-  <div><label class="f">Prazo desejado</label>
-   <select name="prazo">{% for p in prazos %}<option {{ 'selected' if v.prazo == p }}>{{ p }}</option>{% endfor %}</select></div>
-  <div><label class="f">Orçamento aproximado (opcional)</label><input type="text" name="orcamento_cliente" placeholder="ex.: 800 €" value="{{ v.orcamento_cliente }}"></div>
- </div>
- <label class="f">Descreva o que pretende, o seu objetivo e o que o seu negócio faz</label>
- <textarea name="descricao" rows="6">{{ v.descricao }}</textarea>
- <label class="op" style="margin-top:14px"><input type="checkbox" name="consentimento" value="1" required>
-  <b style="font-weight:400">Autorizo o tratamento dos meus dados para efeitos de resposta a este pedido de orçamento. *</b></label>
-</fieldset>
-
-<div class="bar">
- <div class="tot">Estimativa: <strong id="total">—</strong><div class="nota" id="nota">Valores de referência, sem compromisso. IVA não incluído quando aplicável.</div></div>
- <button type="submit" id="btn">Pedir orçamento</button>
-</div>
-</form>
-
-<script>
-const CAT = {{ catalogo|tojson }}; const ADJ = {{ ajuste }};
-const eur = v => v.toLocaleString('pt-PT',{maximumFractionDigits:0}) + ' €';
-function calc(){
-  let uni=0, men=0, desde=false, orc=false, n=0;
-  document.querySelectorAll('#frm input[data-id]:checked').forEach(el=>{
-    const it = CAT[el.dataset.id]; if(!it) return; n++;
-    if(it.tipo==='orcamento'){orc=true; return;}
-    const p = Math.round(it.preco*(1+ADJ/100));
-    if(it.tipo==='mensal') men+=p; else {uni+=p; if(it.tipo==='desde') desde=true;}
-  });
-  let t = [];
-  if(uni) t.push((desde?'a partir de ':'')+eur(uni));
-  if(men) t.push((uni?'+ ':'')+eur(men)+'/mês');
-  if(!t.length) t.push(n? 'A definir em proposta' : '—');
-  if(orc && uni) t.push('(+ anúncios sob orçamento)');
-  document.getElementById('total').textContent = t.join(' ');
-}
-document.getElementById('frm').addEventListener('change', calc); calc();
-document.getElementById('frm').addEventListener('submit', ()=>{const b=document.getElementById('btn'); b.disabled=true; b.textContent='A enviar…';});
-</script>
-</div></body></html>"""
-
-TEMPLATE_OBRIGADO = """<!doctype html>
-<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedido recebido</title>
-<style>body{font-family:system-ui,Arial,sans-serif;background:#f5f7fa;color:#222;display:grid;place-items:center;min-height:100vh;margin:0}
-.c{background:#fff;border:1px solid #d9dee5;border-radius:12px;padding:32px;max-width:520px;margin:16px;text-align:center}
-h1{color:#1F3A5F}</style></head><body><div class="c">
-<h1>Pedido recebido ✔</h1>
-<p>Obrigado, {{ nome }}! Referência <strong>{{ ref }}</strong>.</p>
-<p>Enviámos um email de confirmação para <strong>{{ email }}</strong>. Entraremos em contacto num prazo de <strong>{{ prazo }}</strong>.</p>
-<p style="font-size:13px;color:#666">Não encontra o email? Verifique a pasta de spam.</p>
-</div></body></html>"""
-
-
 def _contexto_form(valores=None, selecao=None, erros=None):
     grupos = {"pagina": [], "sistema": [], "extra": [], "manutencao": []}
     for id_, item in CATALOGO.items():
@@ -708,6 +567,9 @@ def orcamento():
         "manutencao": request.form.get("manutencao", ""),
     }
 
+    # Referência do pedido (definida cedo: também é usada na resposta do honeypot)
+    referencia = datetime.now().strftime("%Y%m%d") + "-" + secrets.token_hex(2).upper()
+
     # Honeypot: bots preenchem este campo escondido -> fingimos sucesso e ignoramos.
     if request.form.get("contacto_extra"):
         return render_template('obrigado.html', nome=dados["nome"], email=dados["email"], ref=referencia, prazo=PRAZO_RESPOSTA)
@@ -727,14 +589,13 @@ def orcamento():
     if not calc["linhas"] and len(dados["descricao"]) < 10:
         erros.append("Selecione pelo menos um serviço ou descreva o que pretende.")
 
-    ip = request.headers.get("X-Forwarded-For", request.remote_addr or "?").split(",")[0].strip()
+    ip = request.remote_addr or "?"
     if not erros and _limite_excedido(ip):
         erros.append("Demasiados pedidos deste endereço. Tente mais tarde.")
 
     if erros:
         return render_template("orcamento.html", **_contexto_form(dados, selecao, erros)), 400
 
-    referencia = datetime.now().strftime("%Y%m%d") + "-" + secrets.token_hex(2).upper()
     try:
         pdf = gerar_pdf(dados, calc, referencia)
         enviar_emails(dados, calc, pdf, referencia)

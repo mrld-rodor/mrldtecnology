@@ -18,3 +18,4 @@ resend==2.53.2
 typing_extensions==4.16.0
 urllib3==2.8.0
 Werkzeug==3.1.9
+flask-compress==1.26

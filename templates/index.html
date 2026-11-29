@@ -1,6 +1,60 @@
 {% extends "base.html" %}
 
+{% block head_extra %}
+<script src="{{ url_for('static', filename='js/vendor/three.r128.min.js') }}" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Amiraldo Rodrigues | Digital Solutions",
+  "url": "{{ SITE_URL }}/",
+  "image": "{{ SITE_URL }}{{ url_for('static', filename='images/og-image.jpg') }}",
+  "logo": "{{ SITE_URL }}{{ url_for('static', filename='images/logo_globe_mrld.webp') }}",
+  "description": "Websites, landing pages e sistemas web personalizados para negócios que querem crescer.",
+  "founder": {"@type": "Person", "name": "Amiraldo Rodrigues"},
+  "address": {"@type": "PostalAddress", "addressLocality": "Lagos", "addressRegion": "Faro", "addressCountry": "PT"},
+  "geo": {"@type": "GeoCoordinates", "latitude": 37.1039982, "longitude": -8.6781611},
+  "areaServed": "PT",
+  "knowsAbout": ["Criação de websites", "Landing pages", "Aplicações web", "SEO técnico", "Manutenção informática"]
+}
+</script>
+{% endblock %}
+
 {% block content %}
+{# Popup de resultado do contacto quando o formulário é enviado sem JavaScript (plano B).
+   Fecha sozinho em 3s por CSS e também pelo botão. #}
+{% with mensagens = get_flashed_messages(with_categories=true) %}
+{% if mensagens %}
+{% set categoria, texto = mensagens[-1] %}
+<style>@keyframes popup-auto-fechar{0%,92%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}</style>
+<div data-popup-servidor role="alertdialog" aria-live="assertive"
+     class="fixed inset-0 z-[10002] flex items-center justify-center bg-black/40 px-4"
+     style="animation: popup-auto-fechar 3s linear forwards;">
+    <div class="relative w-full max-w-sm overflow-hidden rounded-2xl bg-white p-8 text-center shadow-2xl">
+        <button type="button" aria-label="Fechar" onclick="this.closest('[data-popup-servidor]').remove()"
+                class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-700">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        {% if categoria == 'sucesso' %}
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600">
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-gray-900 mb-2">Mensagem enviada!</h3>
+        {% else %}
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-red-600">
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-gray-900 mb-2">Não foi possível enviar</h3>
+        {% endif %}
+        <p class="text-sm text-gray-600 mb-6">{{ texto }}</p>
+        <button type="button" onclick="this.closest('[data-popup-servidor]').remove()"
+                class="rounded-full bg-brand-blue px-8 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-blue-800">Fechar</button>
+        <div class="absolute bottom-0 left-0 h-1 w-full {{ 'bg-green-500' if categoria == 'sucesso' else 'bg-red-500' }}"></div>
+    </div>
+</div>
+{% endif %}
+{% endwith %}
+
 <!-- ========================================= -->
 <!--            SECÇÃO HERO                    -->
 <!-- ========================================= -->
@@ -68,8 +122,8 @@
                 <div class="absolute -inset-4 bg-blue-100 rounded-full blur-3xl opacity-50 z-0"></div>
                 
                 <img id="hero-image" 
-                    src="{{ url_for('static', filename='images/programas_webapp_centralizado.png') }}"
-                    alt="Laptop com código" 
+                    src="{{ url_for('static', filename='images/programas_webapp_centralizado.webp') }}"
+                    alt="Laptop com código" width="758" height="501" fetchpriority="high" decoding="async" 
                     class="relative z-10 w-full h-auto rounded-2xl shadow-2xl object-cover border-4 border-white transition-opacity duration-500 ease-in-out">
                      
                     <!-- Elemento flutuante (Card do Globo) -->
@@ -79,8 +133,8 @@
                         
                         <!-- Imagem do globo com margem negativa para "puxar" para cima do texto -->
                         <div class="text-brand-blue font-bold flex items-center justify-center -ml-2">
-                            <img src="{{ url_for('static', filename='images/logo_globe_mrld.png') }}" 
-                                 alt="Logo Amiraldo Rodrigues" 
+                            <img src="{{ url_for('static', filename='images/logo_globe_mrld.webp') }}" 
+                                 alt="Logo Amiraldo Rodrigues" width="400" height="400" loading="lazy" decoding="async" 
                                  class="w-16 h-16 object-contain animate-spin-slow">
                         </div>
                         
@@ -216,8 +270,8 @@
     <!-- Imagem Estática (Só aparece no Desktop) -->
     <div class="hidden md:block mt-24 mb-8 relative max-w-5xl mx-auto group">
         <div class="absolute -inset-4 bg-brand-blue/20 rounded-[3rem] blur-3xl opacity-50 group-hover:opacity-80 transition-opacity duration-700"></div>
-        <img src="{{ url_for('static', filename='images/how_to_work3.png') }}" 
-            alt="Soluções Amiraldo Rodrigues" 
+        <img src="{{ url_for('static', filename='images/how_to_work3.webp') }}" 
+            alt="Infografia do processo de trabalho em 8 passos: contacto inicial, briefing, proposta, adjudicação, desenvolvimento, revisões, testes e entrega, pós-entrega" width="1536" height="1024" loading="lazy" decoding="async" 
             class="relative z-10 w-full h-auto rounded-3xl shadow-[0_20px_50px_-12px_rgba(43,95,158,0.3)] border border-white/60 object-cover">
     </div>
 
@@ -235,28 +289,28 @@
             <div id="carousel-track" class="flex snap-x snap-mandatory overflow-x-auto custom-scrollbar scroll-smooth h-[460px] md:h-[400px] lg:h-[500px]">
                 
                 <div class="snap-center shrink-0 w-full h-full">
-                    <img src="{{ url_for('static', filename='images/1_contacto_inicial.png') }}" alt="Imagem 1" class="w-full h-full object-cover">
+                    <img src="{{ url_for('static', filename='images/1_contacto_inicial.webp') }}" alt="Passo 1: contacto inicial" width="600" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
                 <div class="snap-center shrink-0 w-full h-full">
-                    <img src="{{ url_for('static', filename='images/2_briefing_analise.png') }}" alt="Imagem 2" class="w-full h-full object-cover">
+                    <img src="{{ url_for('static', filename='images/2_briefing_analise.webp') }}" alt="Passo 2: briefing e análise" width="600" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
                 <div class="snap-center shrink-0 w-full h-full">
-                    <img src="{{ url_for('static', filename='images/3_proposta.png') }}" alt="Imagem 3" class="w-full h-full object-cover">
+                    <img src="{{ url_for('static', filename='images/3_proposta.webp') }}" alt="Passo 3: proposta" width="600" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
                 <div class="snap-center shrink-0 w-full h-full">
-                    <img src="{{ url_for('static', filename='images/4_adjudicacao.png') }}" alt="Imagem 4" class="w-full h-full object-cover">
+                    <img src="{{ url_for('static', filename='images/4_adjudicacao.webp') }}" alt="Passo 4: adjudicação" width="600" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
                 <div class="snap-center shrink-0 w-full h-full">
-                    <img src="{{ url_for('static', filename='images/5_desenvolvimento.png') }}" alt="Imagem 5" class="w-full h-full object-cover">
+                    <img src="{{ url_for('static', filename='images/5_desenvolvimento.webp') }}" alt="Passo 5: desenvolvimento" width="600" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
                 <div class="snap-center shrink-0 w-full h-full">
-                    <img src="{{ url_for('static', filename='images/6_revisoes.png') }}" alt="Imagem 6" class="w-full h-full object-cover">
+                    <img src="{{ url_for('static', filename='images/6_revisoes.webp') }}" alt="Passo 6: revisões" width="600" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
                 <div class="snap-center shrink-0 w-full h-full">
-                    <img src="{{ url_for('static', filename='images/7_testes_entrega.png') }}" alt="Imagem 7" class="w-full h-full object-cover">
+                    <img src="{{ url_for('static', filename='images/7_testes_entrega.webp') }}" alt="Passo 7: testes e entrega" width="600" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
                 <div class="snap-center shrink-0 w-full h-full">
-                    <img src="{{ url_for('static', filename='images/8_pos_entrega.png') }}" alt="Imagem 8" class="w-full h-full object-cover">
+                    <img src="{{ url_for('static', filename='images/8_pos_entrega.webp') }}" alt="Passo 8: pós-entrega" width="600" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
 
             </div>
@@ -333,8 +387,8 @@
                 
                 <!-- Imagem -->
                 <div class="relative z-10 w-full aspect-square md:aspect-[4/5] rounded-[2rem] overflow-hidden border-4 border-white shadow-xl bg-gray-100">
-                    <img src="{{ url_for('static', filename='images/foto_amiraldo.png') }}" 
-                            alt="Amiraldo Rodrigues" 
+                    <img src="{{ url_for('static', filename='images/foto_amiraldo.webp') }}" 
+                            alt="Amiraldo Rodrigues, programador web" width="447" height="576" loading="lazy" decoding="async" 
                             class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700">
                 </div>
 
@@ -582,6 +636,12 @@
                                     class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all bg-white resize-none" 
                                     placeholder="Como posso ajudar?"></textarea>
                     </div>
+
+                    <!-- Consentimento (RGPD) - igual ao do formulário de orçamento -->
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" name="consentimento" id="consentimento-contacto" required class="accent-brand-blue w-5 h-5 shrink-0">
+                        <span class="text-sm text-gray-600">Autorizo o tratamento dos meus dados para responder a este pedido. *</span>
+                    </label>
 
                     <!-- Botão de Envio -->
                     <button type="submit" id="btn-submit-contact" 

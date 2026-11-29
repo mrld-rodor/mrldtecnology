@@ -1,14 +1,36 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Amiraldo Rodrigues | Digital Solutions{% endblock %}</title>
-    <meta name="description" content="Websites, landing pages e sistemas web personalizados para negócios que querem crescer. Tecnologia que transforma ideias em soluções.">
+    <meta name="description" content="{% block description %}Websites, landing pages e sistemas web personalizados para negócios que querem crescer. Tecnologia que transforma ideias em soluções.{% endblock %}">
     <meta name="author" content="Amiraldo Rodrigues">
+    <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+    <meta name="theme-color" content="#2b5f9e">
+    <link rel="canonical" href="{% block canonical %}{{ SITE_URL }}{{ request.path }}{% endblock %}">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:site_name" content="Amiraldo Rodrigues | Digital Solutions">
+    <meta property="og:title" content="{% block og_title %}Amiraldo Rodrigues | Digital Solutions{% endblock %}">
+    <meta property="og:description" content="{{ self.description() }}">
+    <meta property="og:url" content="{{ SITE_URL }}{{ request.path }}">
+    <meta property="og:image" content="{{ SITE_URL }}{{ url_for('static', filename='images/og-image.jpg') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ self.og_title() }}">
+    <meta name="twitter:description" content="{{ self.description() }}">
+    <meta name="twitter:image" content="{{ SITE_URL }}{{ url_for('static', filename='images/og-image.jpg') }}">
     <link rel="icon" href="{{ url_for('static', filename='images/logo_digital_solutions_transp.ico') }}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/logo_globe_mrld.webp') }}">
+    <!-- Pré-carrega as fontes críticas (acima da dobra). O href tem de ser IGUAL ao url() do @font-face no CSS (sem ?v=), senão o browser descarrega duas vezes e avisa que o preload não foi usado. -->
+    <link rel="preload" href="/static/fonts/RobotoMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/fonts/Orbitron-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    {% block head_extra %}{% endblock %}
 </head>
 <body class="bg-white text-gray-800 font-sans antialiased flex flex-col min-h-screen">
     
@@ -19,8 +41,8 @@
                 
                 <!-- LOGO -->
                 <a href="/" class="flex items-center group shrink-0">                    
-                    <img src="{{ url_for('static', filename='images/logo_globe_mrld.png') }}" 
-                         alt="Logo Amiraldo Rodrigues" 
+                    <img src="{{ url_for('static', filename='images/logo_globe_mrld.webp') }}" 
+                         alt="Logo Amiraldo Rodrigues" width="400" height="400" decoding="async" 
                          class="-ml-11 w-40 h-40 object-contain animate-spin-slow hover:[animation-play-state:paused] transition-transform duration-300">
                     <div class="leading-tight text-left -ml-4">
                         <p class="text-xl font-bold text-gray-900 font-accent">
@@ -135,6 +157,6 @@
         <span class="w-6 h-0.5 bg-white rounded-full pointer-events-none"></span>
     </div>
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js' if config.DEBUG or config.TESTING else 'js/script.min.js') }}"></script>
 </body>
 </html>

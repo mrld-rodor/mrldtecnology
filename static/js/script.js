@@ -112,10 +112,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroImage = document.getElementById('hero-image');
     if (heroImage) {
         const images = [
-            "/static/images/programas_webapp_centralizado.png",
-            "/static/images/manutencao_centralizado.png",
-            "/static/images/mobile_texto_centralizado.png",
-            "/static/images/web_lading_pic_centralizado.png"
+            "/static/images/programas_webapp_centralizado.webp",
+            "/static/images/manutencao_centralizado.webp",
+            "/static/images/mobile_texto_centralizado.webp",
+            "/static/images/web_lading_pic_centralizado.webp"
         ];
         let currentIndex = 0;
 
@@ -635,7 +635,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // =========================================
-// 8. EFEITO DE BALANÇO NAS ABAS (A cada 9 segundos)
+// 8. EFEITO DE BALANÇO NAS ABAS 
 // =========================================
 setInterval(() => {
     const modal = document.getElementById('service-modal');
@@ -703,7 +703,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
         renderer.setSize(width, height);
-        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         
         canvasContainer.innerHTML = ''; // Limpa caso já exista um canvas
         canvasContainer.appendChild(renderer.domElement);
@@ -785,7 +785,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // --- ANIMAÇÃO ---
+        // Pausa a animação quando o globo está fora do ecrã ou o separador está oculto (poupa CPU/GPU/bateria)
+        let globoVisivel = true;
+        let globoParado = false;
+
         function animate() {
+            if (!globoVisivel || document.hidden) { globoParado = true; return; }
             requestAnimationFrame(animate);
 
             rotationSpeed.x += (targetRotationSpeed.x - rotationSpeed.x) * 0.05;
@@ -822,6 +827,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         animate();
         console.log("4. Globo a rodar!");
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver((entradas) => {
+                globoVisivel = entradas[0].isIntersecting;
+                if (globoVisivel && globoParado) { globoParado = false; animate(); }
+            }).observe(wrapper);
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && globoVisivel && globoParado) { globoParado = false; animate(); }
+        });
 
         // --- MODAL DE PROJETOS ---
         const projectModal = document.getElementById('project-modal');
@@ -875,4 +890,110 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     }, 200); // Fim do setTimeout
+});
+
+
+// =========================================
+// 10. FORMULÁRIO DE CONTACTO (envio sem sair da página + popup de resultado)
+// =========================================
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById('contact-form');
+    const botao = document.getElementById('btn-submit-contact');
+    if (!form || !botao || !window.fetch) return; // sem fetch: envio normal do formulário
+
+    const DURACAO_POPUP = 3000; // fecha sozinho ao fim de 3 segundos
+    let popupAtual = null;
+    let temporizador = null;
+    let focoAnterior = null;
+
+    function fecharPopup() {
+        if (!popupAtual) return;
+        const popup = popupAtual;
+        popupAtual = null;
+        clearTimeout(temporizador);
+        document.removeEventListener('keydown', aoPremirTecla);
+        popup.classList.add('opacity-0');
+        popup.firstElementChild.classList.add('scale-95');
+        setTimeout(() => popup.remove(), 300);
+        if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
+    }
+
+    function aoPremirTecla(e) {
+        if (e.key === 'Escape') fecharPopup();
+    }
+
+    function mostrarPopup(texto, sucesso) {
+        fecharPopup();
+        focoAnterior = document.activeElement;
+
+        // Classes completas (o Tailwind não deteta nomes montados dinamicamente)
+        const classesIcone = sucesso ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600';
+        const classeBarra = sucesso ? 'bg-green-500' : 'bg-red-500';
+        const icone = sucesso
+            ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>'
+            : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>';
+
+        const popup = document.createElement('div');
+        popup.setAttribute('role', 'alertdialog');
+        popup.setAttribute('aria-modal', 'true');
+        popup.setAttribute('aria-live', 'assertive');
+        popup.className = 'fixed inset-0 z-[10002] flex items-center justify-center bg-black/40 px-4 opacity-0 transition-opacity duration-300';
+        popup.innerHTML = `
+            <div class="relative w-full max-w-sm overflow-hidden rounded-2xl bg-white p-8 text-center shadow-2xl scale-95 transition-transform duration-300">
+                <button type="button" data-fechar aria-label="Fechar"
+                        class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-700">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full ${classesIcone}">
+                    <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">${icone}</svg>
+                </div>
+                <h3 class="font-display text-xl font-bold text-gray-900 mb-2">${sucesso ? 'Mensagem enviada!' : 'Não foi possível enviar'}</h3>
+                <p data-texto class="text-sm text-gray-600 mb-6"></p>
+                <button type="button" data-fechar
+                        class="rounded-full bg-brand-blue px-8 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-blue-800">
+                    Fechar
+                </button>
+                <div data-barra class="absolute bottom-0 left-0 h-1 w-full ${classeBarra}" style="transition: width ${DURACAO_POPUP}ms linear;"></div>
+            </div>`;
+        popup.querySelector('[data-texto]').textContent = texto; // textContent: nunca interpreta HTML
+        popup.querySelectorAll('[data-fechar]').forEach((b) => b.addEventListener('click', fecharPopup));
+        popup.addEventListener('click', (e) => { if (e.target === popup) fecharPopup(); });
+
+        document.body.appendChild(popup);
+        popupAtual = popup;
+        document.addEventListener('keydown', aoPremirTecla);
+
+        // força o browser a registar o estado inicial antes de animar a entrada
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (popupAtual !== popup) return;
+            popup.classList.remove('opacity-0');
+            popup.firstElementChild.classList.remove('scale-95');
+            popup.querySelector('[data-barra]').style.width = '0%';
+            popup.querySelector('button[data-fechar]:last-of-type').focus();
+        }));
+
+        temporizador = setTimeout(fecharPopup, DURACAO_POPUP);
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const textoOriginal = botao.innerHTML;
+        botao.disabled = true;
+        botao.textContent = 'A enviar…';
+        try {
+            const resposta = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'X-Requested-With': 'fetch' } });
+            const dados = await resposta.json().catch(() => ({}));
+            if (resposta.ok && dados.success) {
+                mostrarPopup('Obrigado pelo contacto! Responderei o mais breve possível.', true);
+                form.reset();
+            } else {
+                mostrarPopup(dados.error || 'Tente novamente dentro de instantes.', false);
+            }
+        } catch (err) {
+            mostrarPopup('Falha de ligação. Verifique a internet e tente novamente.', false);
+        } finally {
+            botao.disabled = false;
+            botao.innerHTML = textoOriginal;
+        }
+    });
 });
