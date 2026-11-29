@@ -635,7 +635,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // =========================================
-// 8. EFEITO DE BALANÇO NAS ABAS 
+// 8. EFEITO DE BALANÇO NAS ABAS (A cada 9 segundos)
 // =========================================
 setInterval(() => {
     const modal = document.getElementById('service-modal');

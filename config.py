@@ -23,3 +23,11 @@ class Config:
 
     # Cache de ficheiros estáticos (ver app/seguranca.py)
     SEND_FILE_MAX_AGE_DEFAULT = 3600
+
+    # Dados do responsável (páginas de Privacidade e Termos). Defina NIF/email nas variáveis
+    # de ambiente: só aparecem nas páginas quando preenchidos.
+    LEGAL_NOME = os.environ.get('LEGAL_NOME') or 'Amiraldo Rodrigues'
+    LEGAL_NIF = os.environ.get('LEGAL_NIF') or ''
+    LEGAL_EMAIL = os.environ.get('LEGAL_EMAIL') or ''
+    LEGAL_MORADA = os.environ.get('LEGAL_MORADA') or 'Lagos, Faro, Portugal'
+    LEGAL_DATA_ATUALIZACAO = os.environ.get('LEGAL_DATA_ATUALIZACAO') or '29 de novembro de 2026'

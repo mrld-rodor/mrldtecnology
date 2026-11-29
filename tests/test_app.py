@@ -162,3 +162,20 @@ def test_preload_das_fontes_coincide_com_o_css(client):
     for href in re.findall(r'<link rel="preload" href="([^"]+\.woff2)"', html):
         assert "?" not in href
         assert href.rsplit("/", 1)[-1] in css
+
+
+def test_paginas_legais(client):
+    for caminho, titulo in [("/privacidade", "Política de Privacidade"), ("/termos", "Termos de Serviço")]:
+        r = client.get(caminho)
+        assert r.status_code == 200 and titulo.encode() in r.data
+        assert b'rel="canonical"' in r.data and b"noindex" not in r.data
+    assert b"/privacidade" in client.get("/").data and b"/termos" in client.get("/").data  # rodape
+    assert b"/privacidade" in client.get("/orcamento").data  # link no checkbox
+    sm = client.get("/sitemap.xml").data
+    assert b"/privacidade" in sm and b"/termos" in sm
+
+
+def test_paginas_legais_mostram_nif_so_se_definido(client):
+    assert b"NIF:" not in client.get("/privacidade").data
+    client.application.config["LEGAL_NIF"] = "123456789"
+    assert b"123456789" in client.get("/termos").data

@@ -88,6 +88,17 @@ def home():
     return render_template('index.html')
 
 
+# --- Páginas legais ---
+@main.route('/privacidade')
+def privacidade():
+    return render_template('privacidade.html')
+
+
+@main.route('/termos')
+def termos():
+    return render_template('termos.html')
+
+
 # --- SEO: robots.txt e sitemap.xml ---
 @main.route('/robots.txt')
 def robots():
@@ -99,7 +110,7 @@ def robots():
 @main.route('/sitemap.xml')
 def sitemap():
     site = current_app.config['SITE_URL']
-    paginas = [('/', '1.0'), ('/orcamento', '0.8')]
+    paginas = [('/', '1.0'), ('/orcamento', '0.8'), ('/privacidade', '0.3'), ('/termos', '0.3')]
     urls = ''.join(
         f"  <url><loc>{site}{caminho}</loc><priority>{prio}</priority></url>\n"
         for caminho, prio in paginas

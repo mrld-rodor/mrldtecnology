@@ -1,5 +1,6 @@
 import logging
 import os
+from datetime import datetime
 
 from flask import Flask, render_template
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -41,7 +42,12 @@ def create_app():
     # Disponibiliza SITE_URL aos templates e acrescenta ?v=<mtime> aos ficheiros estáticos
     @app.context_processor
     def _contexto_global():
-        return dict(url_for=url_for_com_versao, SITE_URL=app.config['SITE_URL'])
+        return dict(
+            url_for=url_for_com_versao,
+            SITE_URL=app.config['SITE_URL'],
+            ANO_ATUAL=datetime.now().year,
+            legal={k: app.config['LEGAL_' + k.upper()] for k in ('nome', 'nif', 'email', 'morada', 'data_atualizacao')},
+        )
 
     @app.errorhandler(404)
     def _pagina_nao_encontrada(e):

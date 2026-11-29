@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Termos de Serviço | Amiraldo Rodrigues{% endblock %}
+{% block description %}Condições de contratação dos serviços de desenvolvimento web, aplicações, SEO e manutenção de Amiraldo Rodrigues | Digital Solutions: orçamentos, pagamentos, prazos, revisões e suporte.{% endblock %}
+{% block og_title %}Termos de Serviço | Amiraldo Rodrigues{% endblock %}
+
+{% block content %}
+<section class="py-20 bg-gradient-to-b from-[#E5E7EB] to-[#f8fafc]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <span class="font-display text-sm font-bold tracking-widest text-brand-blue uppercase mb-3 block">Legal</span>
+            <div class="w-24 md:w-144 h-[2px] bg-gradient-to-r from-transparent via-brand-blue to-transparent mx-auto mb-6"></div>
+            <h1 class="font-accent text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">Termos de Serviço</h1>
+            <p class="text-sm text-gray-500">Última atualização: {{ legal.data_atualizacao }}</p>
+        </div>
+        <article class="legal bg-white/80 backdrop-blur-xl p-8 md:p-12 rounded-3xl border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <p>Estes termos regulam a utilização deste website e a contratação dos serviços de {{ legal.nome }} (“prestador”). Ao pedir um orçamento ou contratar um serviço, o cliente declara ter lido e aceitado estas condições, sem prejuízo do que for acordado por escrito na proposta aceite, que prevalece em caso de divergência.</p>
+
+            <h2>1. Identificação do prestador</h2>
+            <ul>
+                <li><strong>Nome:</strong> {{ legal.nome }}</li>
+                {% if legal.nif %}<li><strong>NIF:</strong> {{ legal.nif }}</li>{% endif %}
+                <li><strong>Localização:</strong> {{ legal.morada }}</li>
+                <li><strong>Contacto:</strong> {% if legal.email %}<a href="mailto:{{ legal.email }}">{{ legal.email }}</a> ou {% endif %}<a href="/#contacto">formulário de contacto</a></li>
+            </ul>
+
+            <h2>2. Serviços</h2>
+            <p>O prestador oferece: criação de websites e landing pages; sistemas e aplicações web (agendamento, painéis administrativos, aplicações personalizadas e aplicações Android); serviços adicionais (SEO inicial, otimização de velocidade, Google Analytics, Search Console, Perfil de Empresa Google e apoio a campanhas Google/Meta Ads); planos de manutenção de websites; e manutenção de computadores a domicílio. O âmbito de cada projeto é o descrito na proposta aceite.</p>
+
+            <h2>3. Pedidos de orçamento e estimativas</h2>
+            <ul>
+                <li>A estimativa mostrada no formulário de orçamento é <strong>indicativa e não vinculativa</strong>, calculada a partir do catálogo de serviços.</li>
+                <li>Os valores “a partir de” podem aumentar conforme a complexidade e os serviços “sob orçamento” são definidos na proposta.</li>
+                <li>Só a <strong>proposta final</strong>, enviada pelo prestador e aceite pelo cliente, vincula as partes. Nela constam o âmbito, os entregáveis, os prazos, o preço, a indicação de IVA e as condições de pagamento.</li>
+                <li>O prestador procura responder aos pedidos no prazo indicado no website, sem que tal constitua obrigação de aceitar o projeto.</li>
+            </ul>
+
+            <h2>4. Processo de trabalho</h2>
+            <p>Os projetos seguem, em regra, as etapas: contacto inicial, briefing e análise, proposta, adjudicação, desenvolvimento, revisões, testes e entrega, e pós-entrega. O trabalho inicia-se após a adjudicação e o pagamento da primeira parcela.</p>
+
+            <h2>5. Preços e pagamentos</h2>
+            <ul>
+                <li>Salvo indicação diferente na proposta, o pagamento é feito em três parcelas: <strong>40%</strong> na adjudicação, <strong>40%</strong> após a aprovação intermédia e <strong>20%</strong> antes da entrega ou publicação.</li>
+                <li>Os planos de manutenção são cobrados com periodicidade <strong>mensal</strong>, conforme o plano contratado.</li>
+                <li>Pedidos fora do âmbito aprovado podem ser faturados como <strong>horas adicionais de desenvolvimento</strong>, ao valor indicado no catálogo, após acordo prévio.</li>
+                <li>O investimento em anúncios (Google Ads, Meta Ads) é <strong>pago diretamente pelo cliente</strong> às plataformas e não está incluído no preço do serviço.</li>
+                <li>Custos de terceiros (domínios, alojamento, licenças, serviços externos) são do cliente, salvo indicação em contrário na proposta.</li>
+            </ul>
+
+            <h2>6. Colaboração do cliente e prazos</h2>
+            <p>O cumprimento dos prazos depende de o cliente fornecer em tempo útil os materiais e acessos necessários (logótipo, textos, imagens, contactos, acessos a contas, decisões e aprovações). Atrasos do cliente prorrogam os prazos na mesma medida. Quando o cliente não responde durante um período prolongado, o projeto pode ser suspenso e retomado mediante nova calendarização.</p>
+
+            <h2>7. Revisões e alterações de âmbito</h2>
+            <p>Incluem-se até <strong>duas rondas de revisões</strong> dentro do âmbito aprovado. Mudanças de âmbito ou pedidos adicionais são avaliados à parte e podem alterar preço e prazo.</p>
+
+            <h2>8. Entrega e período pós-entrega</h2>
+            <p>A entrega ou publicação ocorre após aprovação e pagamento final. Após a entrega, existe um período de <strong>30 dias</strong> para correção de erros técnicos relacionados com o trabalho entregue. A manutenção contínua, novas funcionalidades e alterações de conteúdo não estão incluídas nesse período e são tratadas separadamente (planos de manutenção ou horas adicionais).</p>
+
+            <h2>9. Manutenção e suporte</h2>
+            <p>Os planos de manutenção incluem o âmbito e o volume de intervenções descritos no plano contratado. A manutenção de computadores a domicílio é feita mediante marcação prévia e acordo sobre a intervenção e o valor.</p>
+
+            <h2>10. Propriedade intelectual</h2>
+            <p>Salvo acordo diferente na proposta, após o pagamento integral o cliente adquire o direito de utilizar o resultado final do projeto. O prestador mantém a titularidade do seu conhecimento, métodos e componentes reutilizáveis, e pode referir o projeto no seu portfólio, salvo oposição do cliente. Bibliotecas, fontes, imagens e componentes de terceiros mantêm as respetivas licenças.</p>
+
+            <h2>11. Conteúdos e responsabilidade do cliente</h2>
+            <p>O cliente garante ter os direitos sobre os conteúdos que fornece (textos, imagens, marcas) e é responsável pela sua legalidade, bem como pelo cumprimento das obrigações legais do seu negócio (por exemplo, informação legal e proteção de dados nos seus próprios canais).</p>
+
+            <h2>12. Limitação de responsabilidade</h2>
+            <p>O prestador empenha-se em entregar um trabalho de qualidade, mas não garante resultados comerciais, posicionamento nos motores de pesquisa, volume de visitas ou vendas, que dependem de fatores externos. O prestador não responde por falhas de serviços de terceiros (alojamento, plataformas, redes), nem por danos indiretos ou lucros cessantes, na medida permitida por lei. Estas limitações não afetam os direitos que a lei reconhece aos consumidores.</p>
+
+            <h2>13. Cancelamento</h2>
+            <p>O cliente pode cancelar um projeto mediante comunicação escrita. Salvo acordo diferente na proposta, ficam devidas as parcelas já vencidas e o trabalho já realizado até à data do cancelamento. Quando a lei conceder ao cliente consumidor direitos específicos de desistência, estes são respeitados.</p>
+
+            <h2>14. Utilização do website</h2>
+            <p>O utilizador compromete-se a usar o website e os formulários de forma lícita, sem tentar comprometer a sua segurança ou enviar pedidos automatizados ou abusivos. Os conteúdos, imagens e marcas do website pertencem ao prestador e não podem ser reproduzidos sem autorização.</p>
+
+            <h2>15. Proteção de dados</h2>
+            <p>O tratamento de dados pessoais é descrito na nossa <a href="/privacidade">Política de Privacidade</a>.</p>
+
+            <h2>16. Reclamações, lei aplicável e litígios</h2>
+            <ul>
+                <li>Estão disponíveis o <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer">Livro de Reclamações Eletrónico</a> e o contacto direto com o prestador pelos meios indicados acima.</li>
+                <li>O consumidor pode recorrer a uma entidade de Resolução Alternativa de Litígios de consumo (consulte o <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">Portal do Consumidor</a>).</li>
+                <li>Estes termos regem-se pela <strong>lei portuguesa</strong>. Para litígios, são competentes os tribunais portugueses, sem prejuízo dos direitos do consumidor.</li>
+            </ul>
+
+            <h2>17. Alterações aos termos</h2>
+            <p>Estes termos podem ser atualizados. Aplica-se aos contratos em curso a versão aceite pelo cliente à data da proposta. A data da última atualização consta no topo da página.</p>
+        </article>
+        <p class="text-center mt-8"><a href="/" class="text-sm font-semibold text-brand-blue hover:underline">&larr; Voltar ao início</a></p>
+    </div>
+</section>
+{% endblock %}

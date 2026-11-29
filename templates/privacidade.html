@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Política de Privacidade | Amiraldo Rodrigues{% endblock %}
+{% block description %}Saiba como o Amiraldo Rodrigues | Digital Solutions recolhe, utiliza e protege os seus dados pessoais, e quais os seus direitos ao abrigo do RGPD.{% endblock %}
+{% block og_title %}Política de Privacidade | Amiraldo Rodrigues{% endblock %}
+
+{% block content %}
+<section class="py-20 bg-gradient-to-b from-[#E5E7EB] to-[#f8fafc]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <span class="font-display text-sm font-bold tracking-widest text-brand-blue uppercase mb-3 block">Legal</span>
+            <div class="w-24 md:w-144 h-[2px] bg-gradient-to-r from-transparent via-brand-blue to-transparent mx-auto mb-6"></div>
+            <h1 class="font-accent text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">Política de Privacidade</h1>
+            <p class="text-sm text-gray-500">Última atualização: {{ legal.data_atualizacao }}</p>
+        </div>
+        <article class="legal bg-white/80 backdrop-blur-xl p-8 md:p-12 rounded-3xl border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <p>Esta política explica como são tratados os dados pessoais recolhidos neste website, em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD) e a legislação portuguesa aplicável.</p>
+
+            <h2>1. Responsável pelo tratamento</h2>
+            <ul>
+                <li><strong>Nome:</strong> {{ legal.nome }}</li>
+                {% if legal.nif %}<li><strong>NIF:</strong> {{ legal.nif }}</li>{% endif %}
+                <li><strong>Localização:</strong> {{ legal.morada }}</li>
+                <li><strong>Contacto para questões de privacidade:</strong> {% if legal.email %}<a href="mailto:{{ legal.email }}">{{ legal.email }}</a>{% else %}através do <a href="/#contacto">formulário de contacto</a>{% endif %}</li>
+            </ul>
+
+            <h2>2. Que dados recolhemos e para quê</h2>
+            <p><strong>Formulário de contacto</strong> — nome, email, telefone (opcional) e mensagem. Utilizamo-los para responder ao seu pedido. Recebe também uma confirmação automática por email.</p>
+            <p><strong>Pedido de orçamento</strong> — nome, email, telefone, empresa, website atual, prazo pretendido, orçamento disponível, descrição do projeto e serviços selecionados. Utilizamo-los para preparar e enviar a proposta. É gerado um PDF com o resumo do pedido, enviado por email a si e ao responsável.</p>
+            <p><strong>Dados técnicos</strong> — o endereço IP é usado temporariamente, em memória, para limitar pedidos abusivos aos formulários (anti-spam), não sendo guardado de forma permanente por nós. É ainda usado um cookie de sessão estritamente necessário (ver ponto 4).</p>
+            <p>Apenas pedimos os dados necessários para a finalidade indicada. Não recolhemos categorias especiais de dados e pedimos que não as inclua nas mensagens.</p>
+
+            <h2>3. Fundamento de licitude</h2>
+            <ul>
+                <li><strong>Consentimento</strong> (art. 6.º, n.º 1, al. a) do RGPD): ao marcar a caixa de autorização nos formulários. Pode retirá-lo a qualquer momento.</li>
+                <li><strong>Diligências pré-contratuais</strong> a seu pedido (al. b)): para preparar e enviar propostas e orçamentos.</li>
+                <li><strong>Interesse legítimo</strong> (al. f)): segurança do website e prevenção de spam e abusos.</li>
+            </ul>
+
+            <h2>4. Cookies e serviços de terceiros</h2>
+            <ul>
+                <li>Este website usa apenas um <strong>cookie de sessão técnico</strong>, necessário ao funcionamento dos formulários (proteção contra pedidos forjados e mensagens de confirmação). Não requer consentimento e é eliminado quando termina a sessão no navegador.</li>
+                <li>Não utilizamos cookies de publicidade nem ferramentas de análise de audiência. As fontes de letra são alojadas no próprio website.</li>
+                <li>A secção de contacto incorpora um <strong>mapa Google Maps</strong>. Ao carregá-lo, a Google pode recolher dados (como o endereço IP) e usar cookies, de acordo com a sua própria política de privacidade.</li>
+                <li>Se no futuro forem introduzidas ferramentas de análise ou marketing, esta política será atualizada e será pedido o seu consentimento.</li>
+            </ul>
+
+            <h2>5. Com quem partilhamos os dados</h2>
+            <p>Não vendemos nem cedemos os seus dados para fins comerciais de terceiros. Recorremos a prestadores de serviços que os tratam em nosso nome e apenas para o fim indicado:</p>
+            <ul>
+                <li><strong>Resend</strong> — envio dos emails de contacto, orçamento e confirmação;</li>
+                <li><strong>Vercel</strong> — alojamento do website;</li>
+                <li><strong>Google</strong> — mapa incorporado.</li>
+            </ul>
+            <p>Estes prestadores podem tratar dados fora do Espaço Económico Europeu, caso em que se exigem garantias adequadas, como as cláusulas contratuais-tipo aprovadas pela Comissão Europeia. Os dados podem ainda ser comunicados a autoridades quando a lei o exigir.</p>
+
+            <h2>6. Conservação dos dados</h2>
+            <p>Conservamos os dados apenas pelo tempo necessário para responder ao seu pedido. Se resultar numa relação contratual, mantemo-los durante os prazos legais aplicáveis (por exemplo, obrigações fiscais e contabilísticas). Pedidos sem seguimento são eliminados após um período razoável. Os emails ficam também guardados nas caixas de correio do responsável e do prestador de email até serem eliminados.</p>
+
+            <h2>7. Os seus direitos</h2>
+            <p>Pode, a qualquer momento, exercer os direitos de <strong>acesso, retificação, apagamento, limitação, oposição e portabilidade</strong> dos seus dados, bem como <strong>retirar o consentimento</strong> (sem afetar o tratamento anterior). Para tal, contacte-nos através dos meios indicados no ponto 1. Respondemos no prazo legal de um mês.</p>
+            <p>Tem ainda direito a apresentar reclamação à autoridade de controlo portuguesa, a <a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">Comissão Nacional de Proteção de Dados (CNPD)</a>.</p>
+
+            <h2>8. Segurança</h2>
+            <p>Adotamos medidas técnicas e organizativas razoáveis, como ligação cifrada (HTTPS), validação dos formulários, proteção contra pedidos forjados e limitação de pedidos abusivos. Nenhum sistema é totalmente invulnerável, mas trabalhamos para proteger os seus dados.</p>
+
+            <h2>9. Menores</h2>
+            <p>Os serviços destinam-se a pessoas maiores de idade e empresas. Não recolhemos intencionalmente dados de menores.</p>
+
+            <h2>10. Alterações a esta política</h2>
+            <p>Podemos atualizar esta política. A data da última atualização consta no topo da página. Em caso de alterações relevantes, indicaremos isso de forma visível no website.</p>
+        </article>
+        <p class="text-center mt-8"><a href="/" class="text-sm font-semibold text-brand-blue hover:underline">&larr; Voltar ao início</a></p>
+    </div>
+</section>
+{% endblock %}
