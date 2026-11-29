@@ -23,7 +23,7 @@ TEXTO_ESCURO = "#0f172a"
 TEXTO_CINZA = "#475569"
 
 # Ajusta para o mesmo valor que usas no orçamento
-PRAZO_RESPOSTA = "24 horas"
+PRAZO_RESPOSTA = "48 horas"
 
 
 # --- ESTRUTURA BASE (O "Vidro Fosco" e "3D") ---
@@ -216,10 +216,6 @@ def enviar_contacto():
             <p style="font-size: 15px; color: {TEXTO_CINZA}; line-height: 1.7; margin-bottom: 24px;">
                 Recebemos a sua mensagem. Obrigado por entrar em contacto!
                 Vou analisar o seu pedido e <strong>responderei o mais breve possível</strong>.
-            </p>
-
-            <p style="font-size: 15px; color: {TEXTO_CINZA}; line-height: 1.7; margin-bottom: 24px;">
-                Se a sua mensagem for urgente, pode responder diretamente a este e-mail.
             </p>
 
             <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 16px; border-radius: 8px; margin-top: 32px;">
