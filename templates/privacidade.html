@@ -19,7 +19,6 @@
             <h2>1. Responsável pelo tratamento</h2>
             <ul>
                 <li><strong>Nome:</strong> {{ legal.nome }}</li>
-                {% if legal.nif %}<li><strong>NIF:</strong> {{ legal.nif }}</li>{% endif %}
                 <li><strong>Localização:</strong> {{ legal.morada }}</li>
                 <li><strong>Contacto para questões de privacidade:</strong> {% if legal.email %}<a href="mailto:{{ legal.email }}">{{ legal.email }}</a>{% else %}através do <a href="/#contacto">formulário de contacto</a>{% endif %}</li>
             </ul>
